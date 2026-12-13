@@ -1,0 +1,43 @@
+name: Verify OTA releases
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify signed release artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out distribution
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install cryptography
+        run: pip install "cryptography>=43.0.0,<51.0.0"
+
+      - name: Verify every release against the OTA trust anchor
+        run: python tools/verify_release.py .
+
+      - name: Reject firmware source or development files
+        run: |
+          forbidden=$(find . -path ./.git -prune -o -type f \( \
+            -name '*.c' -o -name '*.cc' -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \
+            -o -name '*.ino' -o -name '*.pem' -o -name '*.key' -o -name '*.priv' \
+            -o -name 'platformio.ini' -o -name 'partitions*.csv' \
+            -o -name '*.elf' -o -name '*.map' -o -name '*.pdb' \) -print)
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden development file(s) in the public distribution:" >&2
+            echo "$forbidden" >&2
+            exit 1
+          fi
