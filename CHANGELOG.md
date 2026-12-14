@@ -2,6 +2,12 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.4.0] — Autonomous animation engine
+
+- Add authenticated BLE upload and local playback of validated animation sequences (BLE protocol 3.5).
+- Support ONCE and LOOP playback, runtime controls, and capability/status reporting while preserving hardware brake and indicator priority.
+- Retain the existing signed OTA format, dual-slot rollback behavior, and previous BLE commands.
+
 ## [1.3.1] — GPIO3 brake input correction
 
 - Enable brake input by default on GPIO3 with active-HIGH polarity and an internal pulldown.
