@@ -2,6 +2,13 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.4.1] — Production brake configuration & diagnostics
+
+- Configure production ESP32-C3 Super Mini active-HIGH GPIO3 brake sensing (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`) with `INPUT_PULLDOWN` for conditioned 0 V released / ~2.76 V pressed hardware.
+- Report explicit brake-input enable state (`TS_DIAG_BRAKE_INPUT_KNOWN` / `TS_DIAG_BRAKE_INPUT_ENABLED`) in BLE Diagnostics (`otaFlags`) and initialize live/diagnostic telemetry immediately on connect while preserving BLE protocol 3.5 compatibility and signed TSOT dual-slot rollback.
+- Enforce strict `TWINSIGNAL_BUILD_CFG` build marker verification during production builds and OTA signing.
+- Physical hardware validation: NOT PERFORMED (GPIO3 requires a conditioned 3.3V-safe signal: LOW released, HIGH pressed; never connect raw 5V or 12V to ESP32 GPIO).
+
 ## [1.4.0] — Autonomous animation engine
 
 - Add authenticated BLE upload and local playback of validated animation sequences (BLE protocol 3.5).
