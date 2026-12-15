@@ -2,6 +2,13 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.5.0] — Autonomous custom animation engine & BLE protocol v3.6
+
+- Add BLE protocol v3.6 (`TS_FEATURE_CUSTOM_ANIMATION = 0x00010000`) with authenticated owner-only upload opcodes (`0x76` BEGIN, `0x77` DATA, `0x78` COMMIT, `0x79` CANCEL), preserving v3.5 (`0x70`–`0x75`) and legacy client compatibility.
+- Implement fixed-memory RAM-only TSAN v1 parser and autonomous custom animation engine (Energy Spin-Up 6.0s multi-phase sequence and built-in presets) rendered strictly below brake, indicator, hazard, startup, and preview priorities.
+- Preserve production ESP32-C3 Super Mini active-HIGH GPIO3 brake sensing (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`, `TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH`) and signed TSOT dual-slot rollback.
+- Physical hardware validation: NOT PERFORMED (GPIO3 requires a conditioned 3.3V-safe signal: LOW released, HIGH pressed; never connect raw 5V or 12V to ESP32 GPIO).
+
 ## [1.4.1] — Production brake configuration & diagnostics
 
 - Configure production ESP32-C3 Super Mini active-HIGH GPIO3 brake sensing (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`) with `INPUT_PULLDOWN` for conditioned 0 V released / ~2.76 V pressed hardware.
