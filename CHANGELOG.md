@@ -2,6 +2,15 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.6.1] — Production brake compile-time guards
+
+- Require brake input enabled (`TWIN_ENABLE_BRAKE_INPUT=true`) and the qualified active-HIGH polarity (`TWIN_BRAKE_ACTIVE_LEVEL=HIGH`) for every `TWIN_PRODUCTION_BUILD` via `static_assert`; development builds may no longer be mistaken for production builds.
+- Restrict the production build script to HIGH brake polarity and verify the embedded `TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH` marker in the release binary.
+- Add discriminating compile-fail host test cases for brake input and polarity; full host suite passes.
+- Add the GPIO3 brake input conditioner hardware qualification checklist (`docs/HARDWARE_VERIFICATION.md`).
+- Firmware source commit: `c6e90be5634ac74da710db4068a28ad7339fc816`.
+- Physical ESP32-C3 validation: NOT PERFORMED. Physical brake input conditioning on a real motorcycle electrical system is required before road deployment.
+
 ## [1.6.0] — Persistent animation library & BLE protocol v3.7
 
 - Add persistent custom animation library operations (`0x7A`-`0x81`) with Owner authorization, package validation, and a 16-slot capacity.
