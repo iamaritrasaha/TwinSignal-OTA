@@ -2,6 +2,14 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.6.0] — Persistent animation library & BLE protocol v3.7
+
+- Add persistent custom animation library operations (`0x7A`-`0x81`) with Owner authorization, package validation, and a 16-slot capacity.
+- Store custom animations in crash-safe A/B sectors with CRC32, readback verification, and interrupted-write recovery that preserves the previous valid animation.
+- Preserve the ESP32-C3 production brake configuration (`brk_en=1;brk_lvl=HIGH`) and safety priority for brake, indicators, and hazards over custom animation playback.
+- Firmware source commit: `0788e4858247f6e27ac88bcc401243f74d12eaf2`.
+- Physical ESP32-C3 validation: NOT PERFORMED. Power-cycle persistence, playback after reboot, interrupted-write recovery, BLE library operations, brake/indicator priority, LED output, and OTA update/rollback remain to be tested on hardware.
+
 ## [1.5.0] — Autonomous custom animation engine & BLE protocol v3.6
 
 - Add BLE protocol v3.6 (`TS_FEATURE_CUSTOM_ANIMATION = 0x00010000`) with authenticated owner-only upload opcodes (`0x76` BEGIN, `0x77` DATA, `0x78` COMMIT, `0x79` CANCEL), preserving v3.5 (`0x70`–`0x75`) and legacy client compatibility.
