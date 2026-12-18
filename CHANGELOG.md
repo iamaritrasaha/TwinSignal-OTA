@@ -2,6 +2,17 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.6.3] — Boot animation & startup safety fixes
+
+- Fix the boot animation experience: a plain "Save to Controller Flash" from the companion app no longer arms boot persistence, so the startup greeting plays once and the controller settles into normal idle instead of replaying the saved animation in a loop after every reboot. Boot persistence is armed only by the explicit Boot action or the documented phone-backup restore flow.
+- Make the startup greeting yield to left indicator, right indicator and hazard input exactly as it already did for brake: safety rendering takes the strips immediately, while the startup clock keeps advancing in the background and still completes exactly once without restarting.
+- Preserve the startup animation lifecycle guarantees with deterministic host tests: single-shot completion across repeated main-loop iterations, indicator and hazard interruption with safety priority preserved, and a fresh lifecycle after reset.
+- Consolidate firmware internals without protocol change: shared authentication queue processing, per-opcode animation library dispatch, phased initialization, shared flash erase/write/readback verification, and deduplicated CRC32 and clamp/smoothstep helpers.
+- Preserve the production brake configuration (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`, marker `TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH`) and the safety priority of brake, indicators, and hazards over custom animation playback.
+- Full host suite: ALL HOST TESTS PASSED (main 3060 checks; custom animation suite 674 checks). Production ESP32-C3 build verified: marker present, TSOT signature, CRC-32, and SHA-256 validated.
+- Firmware source commit: `a61193decbb95f5f3be462a7bb153933f95c5eb4`.
+- Physical ESP32-C3 validation: NOT PERFORMED. Physical brake input conditioning on a real motorcycle electrical system is required before road deployment.
+
 ## [1.6.2] — Verified animation library persistence & selection
 
 - Fix the persistent animation library selection path: SAVE (`0x7D`) and SELECT (`0x7F`) now always store the selection, so the controller's stored selection matches the animation that is actually activated and the last activated animation resumes after reboot.
