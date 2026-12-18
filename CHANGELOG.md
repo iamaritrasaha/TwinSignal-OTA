@@ -2,6 +2,16 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.6.2] — Verified animation library persistence & selection
+
+- Fix the persistent animation library selection path: SAVE (`0x7D`) and SELECT (`0x7F`) now always store the selection, so the controller's stored selection matches the animation that is actually activated and the last activated animation resumes after reboot.
+- Add `TSLIB` serial diagnostics for save, select, store readiness, and boot restore, making every library stage observable on the controller.
+- Add a 16-slot distinctive A/B select/reboot lifecycle host test (fill all slots, reject a 17th save, upsert when full, reboot byte-parity readback, select A/B rendering assertions, delete with slot reuse) and a shared golden TSAN test vector (67 bytes, CRC32 `0x333C40B3`) asserted byte-for-byte by both the firmware and Android suites.
+- Add Android-side controller flash library actions (play, stop, boot-select, verify, delete) with select-response validation against the requested slot and engine state.
+- Preserve the production brake configuration (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`, marker `TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH`) and the safety priority of brake, indicators, and hazards over custom animation playback.
+- Firmware source commit: `74132b6d289c89492b4e984c7831bdad61c52cac`.
+- Physical ESP32-C3 validation: NOT PERFORMED. Physical brake input conditioning on a real motorcycle electrical system is required before road deployment.
+
 ## [1.6.1] — Production brake compile-time guards
 
 - Require brake input enabled (`TWIN_ENABLE_BRAKE_INPUT=true`) and the qualified active-HIGH polarity (`TWIN_BRAKE_ACTIVE_LEVEL=HIGH`) for every `TWIN_PRODUCTION_BUILD` via `static_assert`; development builds may no longer be mistaken for production builds.
