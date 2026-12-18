@@ -2,6 +2,17 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.6.4] — OTA recovery hardening, startup presets and OTA LED progress
+
+- Fix the "rejected Command status 0x1 (INVALID_PARAM)" failures on preview and configuration commands that select the seven app-side startup presets: startup effect codes 3 through 9 now have on-device renderers ported from the PulseShift preview pipeline, so the controller renders the same frames the phone previewed. Codes above 9 are still rejected and legacy migration still clamps out-of-range values to the comet fill preset.
+- Custom startup presets run on the same 1550 ms startup cycle and render funnel as the built-in presets, so boot playback, hardware preview and safety arbitration behave identically for all ten presets and the startup clock still completes exactly once without restarting.
+- Add OTA transfer progress on both LED strips: a cyan progress bar while the transfer is active, a solid green flash for the verified image awaiting reboot, and a 2-second red blink for an abandoned transfer. Safety inputs always take the strips back immediately.
+- Harden OTA recovery: once END is accepted the install is definitive, so a lost confirm acknowledgement is recovered by reconnecting, re-authenticating as Owner and re-sending the idempotent confirm instead of re-transferring the firmware. CONFIRM is rejected with INVALID_STATE while a transfer is active, sessions silent for 30 seconds are auto-aborted, and an unconfirmed image can never be silently overwritten by a new transfer.
+- Preserve the production brake configuration (`TWIN_PRODUCTION_BUILD=1`, `TWIN_ENABLE_BRAKE_INPUT=true`, `TWIN_BRAKE_ACTIVE_LEVEL=HIGH`, marker `TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH`), the GPIO map and the safety priority of brake, indicators and hazards over custom animation playback.
+- Full host suite: ALL HOST TESTS PASSED across all build variants (main 3178 checks; brake-enabled 3357; debug-diag 3357; animation suite 149; custom animation suite 674) with new OTA session lifecycle policy tests (confirm gating, 30 s stall boundary, millis() wraparound). Production ESP32-C3 build verified: 736288 B payload, TSOT signature + CRC32 + SHA-256 validated on-device.
+- Firmware source commit: `99aca67f12c4b353f782ab0c5b097729395b9684`.
+- Physical ESP32-C3 validation: PERFORMED. The full supervised OTA of this exact package completed in one run with recovery confirmation on hardware (identity v1.6.4, protocol 3.7), duplicate CONFIRM verified idempotent, and startup effect codes 3..9 accepted and 10 rejected on the flashed device. Physical brake input conditioning on a real motorcycle electrical system remains NOT PERFORMED and is required before road deployment.
+
 ## [1.6.3] — Boot animation & startup safety fixes
 
 - Fix the boot animation experience: a plain "Save to Controller Flash" from the companion app no longer arms boot persistence, so the startup greeting plays once and the controller settles into normal idle instead of replaying the saved animation in a loop after every reboot. Boot persistence is armed only by the explicit Boot action or the documented phone-backup restore flow.

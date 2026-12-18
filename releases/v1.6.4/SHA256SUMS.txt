@@ -1,0 +1,3 @@
+a027e88035c24e484ad2d058f5b1deef3de2f852c0498ac81cafe0dfb1d21b87  TwinSignal.signed.bin
+f4576fbbd20cafb9fc2d453b96bf90aaa00bcaa22e29b981bd0d1dfeb253a2db  TwinSignal-ota.json
+a2226615fa71fb2cdb96fad05c4a94379ebc1e0edea243d891a6029ee23e915b  TwinSignal-ota.json.sig
