@@ -2,6 +2,17 @@
 
 All notable firmware releases distributed through this repository.
 
+## [1.7.2] — Built-in startup animation palettes & preview wrap fix
+
+- Built-in per-effect RGB palettes (`primary`, `secondary`, `accent`) for startup animations `3..29`, looked up once per frame in `twinsignal_startup_fx.h` and `renderSpinUpStrip()`. Red-led palettes preserved for Predator Hunt (`7`), Predator Slam (`10`), Lock-On (`25`), Sniper (`26`), and Corner Draw (`29`).
+- Legacy startup effects `0..2` remain byte-identical and continue using the stored `startupColor`. `startupColor` remains in NVS and the BLE protocol untouched and is ignored during playback of `IDs 3..29`.
+- Fixed the hardware preview cycle-wrap bug in `renderPreviewStartupCycle()` where timed startup effects reset their FX decay accumulators on every frame after cycle 1; `reset()` now fires only on wrap, effect switch, or preview restart.
+- BLE protocol remains `3.8` (`TS_FEATURE_MASK_V3_8 = 0x0007FFFF`). Brake, indicator, tail, auth, OTA, NVS, and startup guard constants (`8000 us / 3 frames`) are byte-identical to `v1.7.1`.
+- Full host suite: `ALL HOST TESTS PASSED` (`main` `8,215`, `brake_enabled` `8,413`, `debug_diag` `8,413`, `px12` `8,413`, `px14_22` `9,552`, `px14_22_nobrk` `9,356`, `px24` `10,945`, `nostartup` `3,259`, `brake_high` `8,413`, `production_cfg` `8,413`, `startup_debug_tools` `8,425`, `test_animation` `163`, `test_custom_animation` `676`, `test_sign_firmware.py` `6/6`, invalid-config compile-fail `18/18`).
+- Production ESP32-C3 build (`TWINSIGNAL_BUILD_CFG:brk_en=1;brk_lvl=HIGH`): payload `756,656` B (`15e76ad48205ab609a054ca7c085ee11dbfb68b219631d3c53379d72c2882c2b`), signed package `756,732` B (`36aeba497dc30f649ef30a7b49552c33328503109d2de5250d31331988814817`, CRC32 `0x5C85F3B5`).
+- Firmware source commit: `154531a0bc0bcf759b0a40c1b8bb1a4fc5ded827` (tag `v1.7.2`, branch `release/v1.7.2`).
+- On-bike validation: PERFORMED (passed owner on-bike test prior to publication).
+
 ## [1.6.4] — OTA recovery hardening, startup presets and OTA LED progress
 
 - Fix the "rejected Command status 0x1 (INVALID_PARAM)" failures on preview and configuration commands that select the seven app-side startup presets: startup effect codes 3 through 9 now have on-device renderers ported from the PulseShift preview pipeline, so the controller renders the same frames the phone previewed. Codes above 9 are still rejected and legacy migration still clamps out-of-range values to the comet fill preset.
